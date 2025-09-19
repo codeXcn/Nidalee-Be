@@ -7,23 +7,32 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// SetupRouter initializes and returns the Gin engine with all routes configured.
 func SetupRouter() *gin.Engine {
-	// Creates a router without any middleware by default
+	// Create a router without any default middleware
 	r := gin.New()
 
 	// Global middleware
-	// Logger middleware will write the logs to gin.DefaultWriter even if you set GIN_MODE=release.
-	// By default gin.DefaultWriter = os.Stdout
-	r.Use(gin.Logger())
+	r.Use(gin.Logger())        // Logging middleware
+	r.Use(middleware.Recovery()) // Custom recovery middleware
 
-	// Use custom recovery middleware
-	r.Use(middleware.Recovery())
-
-	// Simple group: v1
+	// v1 API group
 	v1 := r.Group("/v1")
+	// Apply specific middleware to the entire v1 group (example)
+	// v1.Use(middleware.Auth())
 	{
 		v1.GET("/ping", handlers.Ping)
-		v1.GET("/users", handlers.GetUsers)
+
+		// User routes
+		// Apply specific middleware to the user route group (example)
+		// userGroup := v1.Group("/users", middleware.Auth())
+		// {
+		//	userGroup.GET("", handlers.GetUsers)
+		//	userGroup.POST("", handlers.RegisterUser)
+		// }
+		// Or apply to a single route
+		v1.GET("/users", handlers.GetUsers) // middleware.Auth() can be added here
+		v1.POST("/users", handlers.RegisterUser)
 	}
 
 	return r

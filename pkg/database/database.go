@@ -10,6 +10,7 @@ import (
 
 var DB *gorm.DB
 
+// InitDB initializes the database connection.
 func InitDB() {
 	var err error
 	dsn := viper.GetString("database.dsn")

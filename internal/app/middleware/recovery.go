@@ -12,13 +12,12 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-// Recovery is a middleware that recovers from any panics and writes a 500 if there was one.
-// It returns a standardized JSON error response.
+// Recovery recovers from panics and returns a standard JSON error response.
 func Recovery() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		defer func() {
 			if err := recover(); err != nil {
-				// Check for a broken connection, as it is not really a server error.
+				// Check if the connection is broken, which is not a real server error.
 				var brokenPipe bool
 				if ne, ok := err.(*net.OpError); ok {
 					if se, ok := ne.Err.(*os.SyscallError); ok {
@@ -31,7 +30,7 @@ func Recovery() gin.HandlerFunc {
 				log.Printf("[Recovery] panic recovered: %s", fmt.Sprintf("%v", err))
 
 				if brokenPipe {
-					// If the connection is dead, we can't write a status to it.
+					// If the connection is broken, we cannot write a status to it.
 					c.Error(err.(error))
 					c.Abort()
 				} else {

@@ -15,12 +15,12 @@ type Response struct {
 
 // Business status codes
 const (
-	SUCCESS        = 0    // 成功
-	ERROR          = 7    // 通用错误
-	INVALID_PARAMS = 4001 // 请求参数错误
-	UNAUTHORIZED   = 4002 // 未授权
-	FORBIDDEN      = 4003 // 权限不足
-	NOT_FOUND      = 4004 // 资源未找到
+	SUCCESS        = 0    // Success
+	ERROR          = 7    // General error
+	INVALID_PARAMS = 4001 // Invalid request parameters
+	UNAUTHORIZED   = 4002 // Unauthorized
+	FORBIDDEN      = 4003 // Forbidden
+	NOT_FOUND      = 4004 // Resource not found
 )
 
 // Result is a helper function to send a JSON response.

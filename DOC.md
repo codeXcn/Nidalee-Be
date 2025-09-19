@@ -118,23 +118,61 @@ make run
   - **成功响应 (200 OK)**:
     ```json
     {
-      "message": "pong"
+      "code": 0,
+      "data": "pong",
+      "msg": "操作成功"
     }
     ```
 
 - **`GET /v1/users`**: 获取所有用户列表。
   - **成功响应 (200 OK)**:
     ```json
-    [
+    {
+      "code": 0,
+      "data": [
         {
-            "ID": 1,
-            "CreatedAt": "2023-10-27T10:00:00Z",
-            "UpdatedAt": "2023-10-27T10:00:00Z",
-            "DeletedAt": null,
-            "name": "Test User",
-            "email": "test@example.com"
+          "ID": 1,
+          "CreatedAt": "2023-10-27T10:00:00Z",
+          "UpdatedAt": "2023-10-27T10:00:00Z",
+          "DeletedAt": null,
+          "name": "Test User",
+          "email": "test@example.com"
         }
-    ]
+      ],
+      "msg": "操作成功"
+    }
+    ```
+
+- **`POST /v1/users`**: 注册新用户。
+  - **请求体**:
+    ```json
+    {
+      "name": "New User",
+      "email": "newuser@example.com"
+    }
+    ```
+  - **成功响应 (200 OK)**:
+    ```json
+    {
+      "code": 0,
+      "data": {
+        "ID": 2,
+        "CreatedAt": "2023-10-27T11:00:00Z",
+        "UpdatedAt": "2023-10-27T11:00:00Z",
+        "DeletedAt": null,
+        "name": "New User",
+        "email": "newuser@example.com"
+      },
+      "msg": "操作成功"
+    }
+    ```
+  - **错误响应 (400 Bad Request)**:
+    ```json
+    {
+      "code": 4001,
+      "data": {},
+      "msg": "Key: 'RegisterUserInput.Name' Error:Field validation for 'Name' failed on the 'required' tag"
+    }
     ```
 
 ---

@@ -15,29 +15,29 @@ import (
 func main() {
 	// Load .env file
 	if err := godotenv.Load(); err != nil {
-		log.Println("No .env file found")
+		log.Println("未找到 .env 文件，将使用默认配置")
 	}
 
-	// Load configuration
+	// Load configuration file
 	viper.SetConfigName("config")
 	viper.SetConfigType("yaml")
 	viper.AddConfigPath("./configs")
 	viper.AutomaticEnv() // Read environment variables
 
 	if err := viper.ReadInConfig(); err != nil {
-		log.Fatalf("Error reading config file, %s", err)
+		log.Fatalf("读取配置文件失败, %s", err)
 	}
 
-	// Initialize Database
+	// Initialize database
 	database.InitDB()
 
-	// Auto-migrate the schema
+	// Auto migrate database schema
 	err := database.DB.AutoMigrate(&models.User{})
 	if err != nil {
-		log.Fatalf("Failed to auto-migrate database: %v", err)
+		log.Fatalf("自动迁移失败: %v", err)
 	}
 
-	// Set up router
+	// Set up routes
 	r := router.SetupRouter()
 
 	// Start server
@@ -46,9 +46,9 @@ func main() {
 		port = "8080" // Default port
 	}
 
-	log.Printf("Server starting on port %s", port)
+	log.Printf("服务启动于端口 %s", port)
 
 	if err := r.Run(fmt.Sprintf(":%s", port)); err != nil {
-		log.Fatalf("Failed to run server: %v", err)
+		log.Fatalf("服务启动失败: %v", err)
 	}
 }
